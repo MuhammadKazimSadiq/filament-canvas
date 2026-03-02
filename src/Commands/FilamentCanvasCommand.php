@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace MuhammadKazimSadiq\FilamentCanvas\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class FilamentCanvasCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'filament-canvas';
 
     public $description = 'My command';
 
