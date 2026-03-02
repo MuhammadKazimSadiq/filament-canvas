@@ -2,19 +2,17 @@
 
 namespace MuhammadKazimSadiq\FilamentCanvas;
 
-use Filament\Support\Assets\AlpineComponent;
-use Filament\Support\Assets\Asset;
 use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentIcon;
 use Illuminate\Filesystem\Filesystem;
 use Livewire\Features\SupportTesting\Testable;
+use MuhammadKazimSadiq\FilamentCanvas\Commands\FilamentCanvasCommand;
+use MuhammadKazimSadiq\FilamentCanvas\Testing\TestsFilamentCanvas;
 use Spatie\LaravelPackageTools\Commands\InstallCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use MuhammadKazimSadiq\FilamentCanvas\Commands\FilamentCanvasCommand;
-use MuhammadKazimSadiq\FilamentCanvas\Testing\TestsFilamentCanvas;
 
 class FilamentCanvasServiceProvider extends PackageServiceProvider
 {
@@ -24,11 +22,6 @@ class FilamentCanvasServiceProvider extends PackageServiceProvider
 
     public function configurePackage(Package $package): void
     {
-        /*
-         * This class is a Package Service Provider
-         *
-         * More info: https://github.com/spatie/laravel-package-tools
-         */
         $package->name(static::$name)
             ->hasCommands($this->getCommands())
             ->hasInstallCommand(function (InstallCommand $command) {
@@ -42,7 +35,7 @@ class FilamentCanvasServiceProvider extends PackageServiceProvider
         $configFileName = $package->shortName();
 
         if (file_exists($package->basePath("/../config/{$configFileName}.php"))) {
-            $package->hasConfigFile();
+            $package->hasConfigFile($configFileName);
         }
 
         if (file_exists($package->basePath('/../database/migrations'))) {
@@ -62,7 +55,7 @@ class FilamentCanvasServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
-        // Asset Registration
+        // Asset Registration — pre-built JS/CSS from resources/dist
         FilamentAsset::register(
             $this->getAssets(),
             $this->getAssetPackageName()
@@ -95,14 +88,13 @@ class FilamentCanvasServiceProvider extends PackageServiceProvider
     }
 
     /**
-     * @return array<Asset>
+     * @return array<\Filament\Support\Assets\Asset>
      */
     protected function getAssets(): array
     {
         return [
-            // AlpineComponent::make('filament-canvas', __DIR__ . '/../resources/dist/components/filament-canvas.js'),
-            // Css::make('filament-canvas-styles', __DIR__ . '/../resources/dist/filament-canvas.css'),
-            // Js::make('filament-canvas-scripts', __DIR__ . '/../resources/dist/filament-canvas.js'),
+            Css::make('filament-canvas-styles', __DIR__ . '/../resources/dist/filament-canvas.css'),
+            Js::make('filament-canvas-scripts', __DIR__ . '/../resources/dist/filament-canvas.js'),
         ];
     }
 
@@ -146,7 +138,7 @@ class FilamentCanvasServiceProvider extends PackageServiceProvider
     protected function getMigrations(): array
     {
         return [
-            'create_filament-canvas_table',
+            'create_drawings_table',
         ];
     }
 }

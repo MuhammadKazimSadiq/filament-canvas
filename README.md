@@ -26,37 +26,72 @@ After setting up a custom theme add the plugin's views to your theme css file or
 @source '../../../../vendor/muhammadkazimsadiq/filament-canvas/resources/**/*.blade.php';
 ```
 
-You can publish and run the migrations with:
+You can install and set up the package with our automated command. This will publish the config file, publish the migrations, and ask if you want to run the migrations:
 
 ```bash
-php artisan vendor:publish --tag="filament-canvas-migrations"
-php artisan migrate
-```
-
-You can publish the config file with:
-
-```bash
-php artisan vendor:publish --tag="filament-canvas-config"
-```
-
-Optionally, you can publish the views using
-
-```bash
-php artisan vendor:publish --tag="filament-canvas-views"
+php artisan filament-canvas:install
 ```
 
 This is the contents of the published config file:
 
 ```php
 return [
+    /*
+    |--------------------------------------------------------------------------
+    | Autosave Interval
+    |--------------------------------------------------------------------------
+    |
+    | Interval in seconds for TLDraw canvas autosave. Set to 0 to disable.
+    |
+    */
+    'autosave_interval' => 10,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Max Payload Size
+    |--------------------------------------------------------------------------
+    |
+    | Maximum size in KB for a drawing JSON payload. Default: 5 MB.
+    |
+    */
+    'max_payload_size' => 5120,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Drawing Model
+    |--------------------------------------------------------------------------
+    |
+    | The model class used for drawings. You may override this if you extend
+    | the default Drawing model.
+    |
+    */
+    'drawing_model' => \MuhammadKazimSadiq\FilamentCanvas\Models\Drawing::class,
 ];
 ```
 
 ## Usage
 
 ```php
-$filamentCanvas = new MuhammadKazimSadiq\FilamentCanvas();
-echo $filamentCanvas->echoPhrase('Hello, MuhammadKazimSadiq!');
+use MuhammadKazimSadiq\FilamentCanvas\FilamentCanvasPlugin;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->plugins([
+            FilamentCanvasPlugin::make(),
+        ]);
+}
+```
+
+## Frontend Assets
+
+This plugin ships with the TLDraw React editor pre-bundled. You **do not** need to install npm dependencies or use Vite in your host application. 
+
+The assets are automatically loaded by Filament. However, if you are developing locally and notice the editor isn't loading or updating, ensure you publish the latest assets:
+
+```bash
+php artisan filament:assets
 ```
 
 ## Testing

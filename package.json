@@ -2,11 +2,23 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node bin/build.js --dev",
-        "build": "node bin/build.js"
+        "dev:alpine": "node bin/build.js --dev",
+        "build:alpine": "node bin/build.js",
+        "dev": "vite build --watch",
+        "build": "vite build"
+    },
+    "dependencies": {
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "tldraw": "^3.11.0"
     },
     "devDependencies": {
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "@vitejs/plugin-react": "^4.5.0",
         "esbuild": "^0.25.5",
-        "prettier": "^3.5.3"
+        "prettier": "^3.5.3",
+        "typescript": "^5.8.0",
+        "vite": "^6.3.0"
     }
 }

@@ -8,12 +8,16 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('filament_canvas_table', function (Blueprint $table) {
+        Schema::create('drawings', function (Blueprint $table) {
             $table->id();
-
-            // add fields
-
+            $table->string('title');
+            $table->json('data')->nullable();
             $table->timestamps();
         });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('drawings');
     }
 };

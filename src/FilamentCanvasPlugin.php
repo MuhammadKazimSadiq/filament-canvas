@@ -4,6 +4,7 @@ namespace MuhammadKazimSadiq\FilamentCanvas;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use MuhammadKazimSadiq\FilamentCanvas\Resources\DrawingResource;
 
 class FilamentCanvasPlugin implements Plugin
 {
@@ -14,7 +15,9 @@ class FilamentCanvasPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        //
+        $panel->resources([
+            DrawingResource::class,
+        ]);
     }
 
     public function boot(Panel $panel): void
